@@ -1,0 +1,9 @@
+/ {
+	zephyr_udc0: zephyr_udc0 {
+		compatible = "nordic,nrf-usbd";
+		status = "okay";
+		cdc_acm_uart: cdc_acm_uart {
+			compatible = "zephyr,cdc-acm-uart";
+		};
+	};
+};

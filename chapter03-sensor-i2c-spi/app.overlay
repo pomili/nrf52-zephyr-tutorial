@@ -1,0 +1,19 @@
+/*
+ * Devicetree overlay: 在 Arduino I2C 总线上添加 BME280 传感器
+ * nRF52840 DK 的 i2c0 对应 Arduino 排针的 SDA/SCL 引脚
+ *
+ * 实际接线：
+ *   BME280 VCC  → nRF52840 DK VDD (3.3V)
+ *   BME280 GND  → nRF52840 DK GND
+ *   BME280 SDA  → nRF52840 DK P0.27 (Arduino SDA)
+ *   BME280 SCL  → nRF52840 DK P0.26 (Arduino SCL)
+ */
+
+&i2c0 {
+	status = "okay";
+	bme280: bme280@76 {
+		compatible = "bosch,bme280";
+		reg = <0x76>;
+		label = "BME280";
+	};
+};
